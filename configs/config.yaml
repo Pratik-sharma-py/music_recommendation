@@ -1,0 +1,37 @@
+# config.yaml
+# ================================================================
+# Central configuration for the Spotify Content-Based Recommender.
+# Every "magic number" discovered and tuned across Chapters 5-11
+# lives HERE, not scattered across notebooks -- changing a value
+# means editing one file, not hunting through code.
+# ================================================================
+
+paths:
+  raw_data: "data/raw/dataset.csv"
+  clean_data: "data/processed/dataset_clean.csv"
+  feature_matrix: "data/processed/feature_matrix.csv"
+  faiss_index: "models/faiss_index.bin"
+  centroids: "models/centroids.joblib"
+  log_file: "logs/recommender.log"
+
+feature_engineering:
+  # Tuned via grid search in Chapter 11 -- balances genre-proxy precision
+  # against intra-list diversity, avoiding evaluation leakage (Chapter 9)
+  genre_weight: 0.3
+  svd_components: 50   # revised in Ch.11 after variance-vs-precision analysis
+
+similarity:
+  metric: "cosine"      # chosen in Chapter 6 for mixed sparse/dense features
+  default_top_k: 10
+
+faiss:
+  index_type: "IndexFlatIP"   # exact search -- Chapter 10's production choice
+  nlist: 100                   # only used if switching to IndexIVFFlat
+  nprobe: 10
+
+cache:
+  lru_maxsize: 1000
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
