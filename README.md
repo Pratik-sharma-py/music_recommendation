@@ -13,31 +13,54 @@ rather than a trained model checkpoint.
 ```text
 spotify-recommender/
 ├── data/
-│   ├── raw/dataset.csv              # original, untouched Kaggle CSV
-│   ├── interim/                     # (unused currently -- reserved for
-│   │                                    multi-stage cleaning if added later)
-│   ├── processed/                   # dataset_clean.csv, feature_matrix.csv
-│   └── external/                    # (unused currently)
-├── notebooks/                       # one notebook per course chapter
+│   ├── raw/dataset.csv                  # original, untouched Kaggle CSV
+│   ├── interim/                         # (unused currently)
+│   ├── processed/                       # dataset_clean.csv, feature_matrix.csv
+│   └── external/                        # (unused currently)
+├── notebooks/                           # full course, one notebook per chapter
+│   ├── 01_dataset_understanding.ipynb
+│   ├── 02_exploratory_data_analysis.ipynb
+│   ├── 03_data_cleaning.ipynb
+│   ├── 04_feature_engineering.ipynb
+│   ├── 05_similarity_metrics.ipynb
+│   ├── 06_baseline_recommender.ipynb
+│   ├── 07_model_building.ipynb
+│   ├── 08_evaluation.ipynb
+│   ├── 09_model_comparison.ipynb
+│   ├── 10_optimization.ipynb
+│   ├── 11_recommendation_engine.ipynb
+│   ├── 12_visualization.ipynb
+│   └── 13_error_analysis.ipynb
+│       # Chapters 15-16 have no notebook -- they ARE the src/, tests/,
+│       # configs/, Dockerfile, Makefile, and app.py described below.
 ├── src/
-│   ├── config/loader.py             # config.yaml loader
-│   ├── data/                        # Chapter 4 cleaning logic (to be added)
-│   ├── features/build_features.py   # Chapter 5 feature engineering
-│   ├── models/                      # (unused -- no learned model here)
-│   ├── indexing/build_index.py      # Chapters 8-12: builds FAISS + centroids
-│   ├── evaluation/                  # Chapter 9 metrics (to be added)
-│   ├── inference/predict.py         # Chapter 12: serves recommendations
-│   └── utils/logger.py              # structured logging
-├── configs/config.yaml              # every tunable parameter, one place
-├── models/                          # saved FAISS index + centroids (generated)
-├── reports/                         # figures + evaluation CSVs
-├── tests/                           # pytest suite, incl. Chapter 12 regression tests
-├── logs/                            # runtime logs (generated)
+│   ├── config/loader.py                 # config.yaml loader
+│   ├── data/                            # Ch.4 cleaning logic, incl. the
+│   │                                       Ch.14 cross-ID duplicate fix (TODO)
+│   ├── features/build_features.py       # Ch.5 feature engineering
+│   ├── models/                          # (unused -- no learned model here)
+│   ├── indexing/build_index.py          # Ch.8-12: builds FAISS index + centroids
+│   ├── evaluation/                      # Ch.9 metrics: precision@k, NDCG (TODO)
+│   ├── inference/
+│   │   ├── predict.py                   # Ch.12: CLI + core recommender class
+│   │   └── api_service.py               # Ch.16: FastAPI + Redis serving layer
+│   └── utils/logger.py                  # Ch.15: structured logging
+├── configs/config.yaml                  # every tunable parameter, one place
+├── models/                              # saved FAISS index + centroids (generated)
+├── reports/
+│   ├── figures/                         # all chapter plots (01-13 numbered)
+│   ├── genre_weight_grid_search.csv     # Ch.11 tuning results
+│   └── model_comparison.csv             # Ch.10 comparison results
+├── tests/test_recommender.py            # pytest suite, incl. Ch.12 regression tests
+├── logs/                                # runtime logs (generated)
+├── app.py                               # Ch.16: Streamlit web app (all 8 functions)
 ├── requirements.txt
 ├── pyproject.toml
-├── Dockerfile
-└── Makefile
-```
+├── Dockerfile                           # builds the index (batch/CLI use)
+├── Dockerfile.streamlit                 # runs the Streamlit web app
+├── Makefile
+├── .env.example
+└── .gitignore
 
 ## Setup
 
